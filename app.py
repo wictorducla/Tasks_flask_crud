@@ -14,7 +14,7 @@ def create_task():
   task_id_control += 1
   tasks.append(new_task)
   print(tasks)
-  return jsonify({"message": "Nova tarefa criada com sucesso"})
+  return jsonify({"message": "Nova tarefa criada com sucesso", "id": new_task.id})
 
 @app.route('/tasks', methods=['GET'])
 def get_tasks():
@@ -31,7 +31,7 @@ def get_task(id):
     if t.id == id:
       return jsonify(t.to_dict())
 
-  return jsonify({"Message": "Não foi possível encontrar a atividade"}), 404
+  return jsonify({"message": "Não foi possível encontrar a atividade"}), 404
 
 
 @app.route('/tasks/<int:id>', methods=['PUT'])
@@ -43,7 +43,7 @@ def update_task(id):
 
   print(task)
   if task == None:
-      return jsonify({"Message": "Não foi possível encontrar a atividade"}), 404
+      return jsonify({"message": "Não foi possível encontrar a atividade"}), 404
 
   data = request.get_json()
   task.title = data['title']
@@ -51,7 +51,7 @@ def update_task(id):
   task.completed = data['completed']
 
   print(task)
-  return jsonify({"Message": "Tarefa atualizada com socesso"})
+  return jsonify({"message": "Tarefa atualizada com socesso"})
 
 @app.route('/tasks/<int:id>', methods=['DELETE'])
 def delete_task(id):
@@ -63,10 +63,10 @@ def delete_task(id):
       break
 
   if not task:
-    return jsonify({"Message": "Não foi possivel encontrar a atividade"}), 404
+    return jsonify({"message": "Não foi possivel encontrar a atividade"}), 404
 
   tasks.remove(task)
-  return jsonify({"Message": "Tarefa deletada com sucesso"})
+  return jsonify({"message": "Tarefa deletada com sucesso"})
 
 if __name__ == "__main__":
   app.run(debug=True)
